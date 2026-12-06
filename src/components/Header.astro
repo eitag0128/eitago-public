@@ -1,0 +1,19 @@
+---
+import { navItems, withBase } from '../lib/site';
+const current = Astro.url.pathname;
+---
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href={withBase('/')}><span class="brand-en">EITA GO</span><span class="brand-jp">郷 瑛太</span></a>
+    <nav class="nav" aria-label="メインメニュー">
+      <ul>
+        {navItems.map(({ label, href }) => {
+          const target = withBase(href);
+          return (
+            <li><a href={target} aria-current={current.startsWith(target) ? 'page' : undefined}>{label}</a></li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
+</header>

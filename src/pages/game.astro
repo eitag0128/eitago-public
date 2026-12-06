@@ -1,0 +1,252 @@
+---
+import GameLogo from '../components/GameLogo.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { GAME_NAME, withBase } from '../lib/site';
+
+const chapters = [
+  ['flow', '遊びの流れ'],
+  ['screen', '画面の見方'],
+  ['hokkaido', '舞台は実在の北海道'],
+  ['buildings', '建物'],
+  ['railway', '鉄道'],
+  ['growth', '街の育ち方'],
+  ['model', '建物を選ぶ学習モデル'],
+  ['money', '維持費と破産'],
+  ['area', '地域を広げる'],
+  ['modes', '2つのモード'],
+  ['why', '北海道を選んだ理由'],
+  ['status', '開発の現在地'],
+];
+
+/* 画面の見方：画像の上の番号の位置（%）と説明 */
+const hud = [
+  { x: 21, y: 3, title: '場所と日付', text: 'いま見ている場所の住所と、ゲームの中の日付。時間は止める・1倍・2倍・5倍で進めます。' },
+  { x: 70.5, y: 5, title: '資金・人口・開発ポイント', text: '北海道全体の資金と人口、地域を広げるための開発ポイント。資金の横には、1か月あたりの増え方が出ます。' },
+  { x: 86.5, y: 5, title: '北海道全体へ', text: '札幌の街の中から、北海道全体を見渡す画面へ切り替えます。' },
+  { x: 77.5, y: 13, title: '新しく置いた駅', text: '最近置いた5駅について、人口と建物がどれだけ増えたかが出ます。' },
+  { x: 77.5, y: 48, title: '画面表示', text: '建物・鉄道・道路・水辺の表示を切り替えます。土地の需要を、総合・住宅・商業・業務と産業に分けて地図に色で出せます。' },
+  { x: 20.5, y: 54, title: '地図', text: '行政区分・密度・路線図を切り替えて見られる地図。' },
+  { x: 31, y: 93, title: '操作', text: '路線・シナリオ・駅と線路・路線設定・情報・設定の各画面を開きます。' },
+];
+---
+<SiteLayout title={GAME_NAME} description="実在の北海道を舞台にした都市開発ゲーム。線路を引いて駅を置き、通勤のつながりで駅のまわりの街が育つ仕組みと、開発中のゲーム画面を紹介します。">
+  <section class="game-hero" aria-labelledby="game-title">
+    <h1 id="game-title"><span class="vh">{GAME_NAME}</span><GameLogo compact animated={false} /></h1>
+    <div class="game-hero-shot">
+      <img
+        src={withBase('/images/portfolio/odori.webp')}
+        srcset={`${withBase('/images/portfolio/odori-800.webp')} 800w, ${withBase('/images/portfolio/odori.webp')} 1600w`}
+        sizes="(max-width: 759px) 100vw, 1200px"
+        alt="開発中のゲーム画面。札幌の大通公園とすすきのを南から見下ろしたところ。手前に観覧車、奥にテレビ塔と札幌駅が見える。"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+      />
+    </div>
+    <div class="wrap game-hero-body">
+      <div class="game-hero-plate plate">
+        <p class="game-summary">実在の北海道を舞台にした都市開発ゲームです。線路を引いて駅を置き、列車の走らせ方を決めて時間を進めると、ほかの街へ通いやすくなった駅のまわりに道路が伸び、建物が増えていきます。このゲームでの鉄道は、街に働きかけるための道具です。</p>
+        <dl class="facts">
+          <div><dt>舞台</dt><dd>北海道</dd></div>
+          <div><dt>縮尺</dt><dd><b>1:1</b></dd></div>
+          <div><dt>マップの広さ</dt><dd>約&nbsp;<b>80,000</b>&nbsp;km²</dd></div>
+          <div><dt>制作</dt><dd>EITA GO（個人開発）</dd></div>
+        </dl>
+      </div>
+      <p class="game-hero-caption">上の画像は開発中の画面。札幌の大通・すすきのを南から見たところで、手前に観覧車、奥にテレビ塔と札幌駅が見えます。</p>
+    </div>
+  </section>
+
+  <div class="game-layout wrap">
+    <nav class="secnav" aria-label="ゲーム紹介の章">
+      <ul>{chapters.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+    </nav>
+
+    <div>
+      <section class="chapter" id="flow" aria-labelledby="flow-title">
+        <h2 id="flow-title">遊びの流れ</h2>
+        <p>遊び方の基本は、次の5つのくり返しです。</p>
+        <ol class="route">
+          <li><h3>線路を引く</h3><p>地形に沿って線路を引きます。地面との高さの差に応じて、高架と地上が切り替わります。引けない所では線が赤くなり、なぜ引けないのかが表示されます。</p></li>
+          <li><h3>駅を置く</h3><p>線路の上に駅を置きます。ホームにかかる建物は撤去され、駅から道路へつながります。駅の形は置く場所に合わせて変わり、高架の大きな駅から地上の小さな駅、地下鉄の駅まであります。</p></li>
+          <li><h3>列車の走らせ方を決める<span class="tag-plan">開発中</span></h3><p>始点と終点の駅を選ぶと運行する路線ができ、名前・色・本数・停車駅を決められます。同じ線路に、普通と快速のように複数の路線を走らせることもできます。</p></li>
+          <li><h3>時間を進める</h3><p>時間は止める・1倍・2倍・5倍で進みます。</p></li>
+          <li><h3>街が育つ</h3><p>駅のまわりに新しい通りが伸び、その沿いに建物が建ちます。駅の近くの低い建物が、高い建物に建て替わることもあります。</p></li>
+        </ol>
+        <div class="pair">
+          <figure class="shot">
+            <img
+              src={withBase('/images/portfolio/kita5-april.webp')}
+              srcset={`${withBase('/images/portfolio/kita5-april-800.webp')} 800w, ${withBase('/images/portfolio/kita5-april.webp')} 1600w`}
+              sizes="(max-width: 759px) 100vw, 780px"
+              alt="開発中のゲーム画面。高架の線路に新しく置いた駅と、その手前に並ぶ低い住宅。日付は2027年4月2日。"
+              width="1600"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption><span class="when">駅を置いた翌日（4月2日）</span>札幌駅の東、北5条東5丁目に新しく置いた駅。手前は低い住宅です。</figcaption>
+          </figure>
+          <figure class="shot">
+            <img
+              src={withBase('/images/portfolio/kita5-june.webp')}
+              srcset={`${withBase('/images/portfolio/kita5-june-800.webp')} 800w, ${withBase('/images/portfolio/kita5-june.webp')} 1600w`}
+              sizes="(max-width: 759px) 100vw, 780px"
+              alt="開発中のゲーム画面。同じ駅の南側に、ガラス張りの高層ビルが4棟建っている。日付は2027年6月19日。"
+              width="1600"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption><span class="when">時間を進めた6月19日</span>駅の南側の建物が、ガラスの高層に建て替わりました。</figcaption>
+          </figure>
+        </div>
+        <p class="note">2枚は同じ駅のまわりを撮ったものですが、カメラの位置は少し違います。画面の表示は開発中のものです。</p>
+      </section>
+
+      <section class="chapter" id="screen" aria-labelledby="screen-title">
+        <h2 id="screen-title">画面の見方</h2>
+        <p>遊んでいる時の画面です。番号の場所に、それぞれ次の情報が出ます。</p>
+        <figure class="hud">
+          <div class="hud-img">
+            <img
+              src={withBase('/images/portfolio/kita5-june.webp')}
+              srcset={`${withBase('/images/portfolio/kita5-june-800.webp')} 800w, ${withBase('/images/portfolio/kita5-june.webp')} 1600w`}
+              sizes="(max-width: 759px) 100vw, 780px"
+              alt="開発中のゲーム画面の全体。左上に日付、上に資金と人口、右に駅の情報と表示の切り替え、左下に地図、下に操作のボタンがある。"
+              width="1600"
+              height="900"
+              loading="lazy"
+              decoding="async"
+            />
+            {hud.map((h, i) => <span class="hud-pin" style={`left:${h.x}%;top:${h.y}%`} aria-hidden="true">{i + 1}</span>)}
+          </div>
+          <figcaption class="vh">画面の各部分の説明は、下の番号付きの一覧にあります。</figcaption>
+        </figure>
+        <ol class="hud-list">
+          {hud.map((h) => <li><h3>{h.title}</h3><p>{h.text}</p></li>)}
+        </ol>
+      </section>
+
+      <section class="chapter" id="hokkaido" aria-labelledby="hokkaido-title">
+        <h2 id="hokkaido-title">舞台は実在の北海道</h2>
+        <p>実際の地理・地形データを使い、北海道全域を1:1の縮尺で扱います。マップの広さは約80,000km²です。地域は北海道の178市町村と札幌市の10区、あわせて188のエリアに分かれています。</p>
+        <p>川や道路、今ある鉄道も、実際のデータから作っています。画面の住所は丁目まで表示されます。</p>
+        <ul class="points points--2">
+          <li><h3>広い地図の扱い方</h3><p>北海道全域を一度に細かく描くと重くなるため、カメラの近くだけを区画ごとに読み込んで描き、離れた地域は人口や雇用などの数値で計算しています。</p></li>
+          <li><h3>札幌から広げる</h3><p>まず札幌市の中で見た目と仕組みを確かめ、それを北海道全体へ広げています。</p></li>
+        </ul>
+        <p class="note">地形・道路・川・橋には、まだ直している所があります。</p>
+      </section>
+
+      <section class="chapter" id="buildings" aria-labelledby="buildings-title">
+        <h2 id="buildings-title">建物</h2>
+        <p>街の建物は、実在する建物の形をもとに作っています。住宅・商業・工業・公共の基本の形があり、新しく建つ建物も同じ作り方です。</p>
+        <p>札幌駅やテレビ塔のような有名な建物は、一つずつ3Dモデルを作って置いています。北海道の有名な建物から800個ほどを選び、順に作り進めています。</p>
+      </section>
+
+      <section class="chapter" id="railway" aria-labelledby="railway-title">
+        <h2 id="railway-title">鉄道</h2>
+        <p>線路を敷くことと、列車を走らせることは別の操作です。線路は建設、路線は運行として分けて考えるので、一本の線路をいくつもの路線で使えます。</p>
+        <p>北海道の今ある路線は、実際の運行をもとに最初から入っています。札幌の地下鉄では、地下の駅を置くと地上に出入口ができます。南北線の地上を走る区間には、銀色のシェルターがあります。画面を地下の表示に切り替えると、地下の線路と駅を見ながら計画できます。</p>
+        <figure class="shot">
+          <img
+            src={withBase('/images/portfolio/hiragishi.webp')}
+            srcset={`${withBase('/images/portfolio/hiragishi-800.webp')} 800w, ${withBase('/images/portfolio/hiragishi.webp')} 1600w`}
+            sizes="(max-width: 759px) 100vw, 780px"
+            alt="開発中のゲーム画面。豊平区平岸の住宅地と、右奥へ続く地下鉄南北線の銀色のシェルター。南平岸駅の表示がある。"
+            width="1600"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption>南平岸駅のあたり。右の銀色の筒が、地下鉄南北線のシェルターです。</figcaption>
+        </figure>
+        <ul class="points points--2">
+          <li><h3>交通の種類</h3><p>鉄道・路面電車・モノレール・新交通システムの4種類を扱う設計です。高架・地下・橋・トンネルは、それぞれの線路の形として選びます。</p></li>
+          <li><h3>路線図</h3><p>画面左下の地図を路線図に切り替えると、路線のつながりを見ながら次の計画を考えられます。</p></li>
+        </ul>
+      </section>
+
+      <section class="chapter" id="growth" aria-labelledby="growth-title">
+        <h2 id="growth-title">街の育ち方</h2>
+        <p>会社の多い街へ通うために、土地の安い郊外に家を建て、鉄道で通う。このベッドタウンの需要を、街の育ち方の土台にしています。</p>
+        <p>駅ごとに、ほかの駅へ何分で行けるかを4段階で数えます。短い時間で大きな駅へ行ける駅ほど、まわりが育ちやすくなります。</p>
+        <ol class="reach" aria-label="ほかの駅へ行ける時間の4段階">
+          <li><b>10</b>分</li><li><b>20</b>分</li><li><b>30</b>分</li><li><b>60</b>分</li>
+        </ol>
+        <ul class="points points--2">
+          <li><h3>育つ範囲</h3><p>駅のまわり500mが基本です。</p></li>
+          <li><h3>需要の種類</h3><p>住宅・商業・業務と産業の3つに分けて計算します。どこにどの需要があるかは、地図の上に色で表示できます。</p></li>
+          <li><h3>空いている建物から使う</h3><p>たとえば駅のまわりのマンションに空き部屋があれば、まずそこに人が入ります。足りなくなってから、新しい建物が建ったり、低い建物が高い建物に建て替わったりします。</p></li>
+          <li><h3>つながりが広がる</h3><p>街がつながると、つながった先の街にも需要が生まれます。鉄道を、まだ発展していない土地まで延ばすことで、北海道全体へ広げていきます。</p></li>
+        </ul>
+        <p class="note">駅だけを置いても、運行する路線が無ければ街は育ちません。</p>
+      </section>
+
+      <section class="chapter" id="model" aria-labelledby="model-title">
+        <h2 id="model-title">建物を選ぶ学習モデル</h2>
+        <p>これまでの都市開発ゲームでは、特定の場所に施設を集めると発展しやすいといった攻略が生まれ、現実の街とは違う形になりやすいと感じていました。</p>
+        <p>このゲームでは、計算した需要をもとに、どこに何を建てるかを、学習させたモデルが選びます。モデルは交通・人口・雇用・需要・建物の空きを見て、建てる、建物を建て替える、今は待つ、といった候補から選びます。</p>
+        <p class="flow" aria-label="建物が決まる流れ"><span>交通・人口・雇用・需要・空き</span><i aria-hidden="true">›</i><span>学習させたモデル</span><i aria-hidden="true">›</i><span>建てる／建て替える／待つ</span></p>
+        <p class="note">今の学習には、独自のルールから計算したデータを使っています。現実の街の将来を予測するものではありません。</p>
+      </section>
+
+      <section class="chapter" id="money" aria-labelledby="money-title">
+        <h2 id="money-title">維持費と破産</h2>
+        <p>路線に維持費はかからず、路線を引くほど収入が増えます。破産によるゲームオーバーはありません。運ぶのは人だけで、貨物は扱いません。</p>
+        <p class="note">資金の仕組みと数字は、これから作ります。</p>
+      </section>
+
+      <section class="chapter" id="area" aria-labelledby="area-title">
+        <h2 id="area-title">地域を広げる<span class="tag-plan">設計中</span></h2>
+        <p>最初から北海道のすべてに手を入れられるわけではありません。線路の距離などの短い目標を達成すると開発ポイントがもらえ、ためたポイントで、手を入れられる地域をとなりへ広げていきます。まだ手を入れられない地域も、自由に見て回れます。</p>
+        <p>シナリオは任意の挑戦です。遊ばなくても地域は広げられます。</p>
+        <p class="note">内容と数字は調整中です。</p>
+      </section>
+
+      <section class="chapter" id="modes" aria-labelledby="modes-title">
+        <h2 id="modes-title">2つのモード<span class="tag-plan">予定</span></h2>
+        <p>新しく始める時に、2つのモードから選びます。選んだモードは、そのセーブで固定です。</p>
+        <ul class="points points--2">
+          <li><h3>100年モード</h3><p>2027年から2127年まで、時代と交通の技術が進みます。技術が進むと、今は採算が合わずに作れない鉄道も作れるようになります。2127年を過ぎても続けられます。</p></li>
+          <li><h3>理想の現代都市モード</h3><p>年月は進みますが、使える技術は現代のままです。</p></li>
+        </ul>
+      </section>
+
+      <section class="chapter" id="why" aria-labelledby="why-title">
+        <h2 id="why-title">北海道を選んだ理由</h2>
+        <p>作者は北海道出身で、北海道の地理をよく知っています。生成された街に違和感があれば、すぐに気づけます。</p>
+        <p>まず札幌市内で確かめてルールにし、それを北海道全体へ広げる作り方をしています。かつて石炭で栄え、今は人の少なくなった街を、交通でもう一度大きくする遊び方も目指しています。</p>
+      </section>
+
+      <section class="chapter" id="status" aria-labelledby="status-title">
+        <h2 id="status-title">開発の現在地</h2>
+        <div class="split">
+          <div class="status status--now">
+            <h3>いま動いていること</h3>
+            <ul>
+              <li>線路の上に駅を置き、時間を進めると、駅のまわりに通りが伸びて建物が建つ</li>
+              <li>駅の近くの低い建物が、高い建物に建て替わる</li>
+              <li>札幌の地下鉄の、地下の駅を置く</li>
+              <li>札幌の街の中と、北海道全体の画面を行き来する</li>
+            </ul>
+          </div>
+          <div class="status">
+            <h3>これから作ること</h3>
+            <ul>
+              <li>街の育ち方の調整</li>
+              <li>資金の仕組みと、列車の運行</li>
+              <li>地域を広げる仕組み</li>
+              <li>2つのモードと技術の進歩</li>
+              <li>北海道全体の地域の仕上げ</li>
+            </ul>
+          </div>
+        </div>
+        <p>2027年2月の Steam Next Fest への参加を目指して開発しています。体験版は Steam で公開する予定です。</p>
+        <div class="btn-row"><a class="btn btn--line" href={withBase('/articles')}>開発記録を読む</a></div>
+        <p class="note">地図・地形データ © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a></p>
+      </section>
+    </div>
+  </div>
+</SiteLayout>

@@ -1,0 +1,42 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { CONTACT_MAIL, GAME_NAME, GAME_PATH, withBase } from '../lib/site';
+const UNIVERSITY_MAIL = 'im0279si@ed.ritsumei.ac.jp';
+---
+<SiteLayout title="お問い合わせ" description="EITA GOへの連絡先。">
+  <section class="page-head wrap" aria-labelledby="contact-title">
+    <h1 id="contact-title">お問い合わせ</h1>
+    <p class="lead">ご連絡は、以下のメールアドレスへお願いします。</p>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="mail-title" style="padding-top:28px">
+    <div class="contact-card plate">
+      <h2 id="mail-title" class="small muted" style="font-weight:400">メール</h2>
+      <a class="mail" href={`mailto:${CONTACT_MAIL}`}>{CONTACT_MAIL}</a>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={`mailto:${CONTACT_MAIL}`}>メールを書く</a>
+        <button class="btn btn--line js-only" type="button" data-copy={CONTACT_MAIL}>アドレスをコピー</button>
+        <span class="copy-msg" data-copy-msg="1" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="contact-card plate" style="margin-top:20px">
+      <h2 id="university-mail-title" class="small muted" style="font-weight:400">立命館学内メールアドレス</h2>
+      <a class="mail" href={`mailto:${UNIVERSITY_MAIL}`}>{UNIVERSITY_MAIL}</a>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-label="ほかのページ">
+    <div class="duo">
+      <a class="post" href={withBase(GAME_PATH)}>
+        <span class="post-meta">制作中のゲーム</span>
+        <h3>{GAME_NAME}</h3>
+        <p>実在の北海道に線路を引き、通勤のつながりで駅のまわりの街が育っていく都市開発ゲーム。個人で開発しています。</p>
+      </a>
+      <a class="post" href={withBase('/about')}>
+        <span class="post-meta">自己紹介</span>
+        <h3>EITA GO（郷 瑛太）</h3>
+        <p>立命館大学 映像学部 映像学科。ゲームデザインとCGを学びながら、個人でゲームを開発しています。</p>
+      </a>
+    </div>
+  </section>
+</SiteLayout>

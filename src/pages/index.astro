@@ -1,0 +1,117 @@
+---
+import GameLogo from '../components/GameLogo.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getCollection } from 'astro:content';
+import { CONTACT_MAIL, GAME_NAME, GAME_PATH, categoryLabel, formatDate, withBase } from '../lib/site';
+
+const articles = (await getCollection('articles', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())
+  .slice(0, 3);
+
+const steps = [
+  ['線路を引く', '地形に沿って線路を引きます。'],
+  ['駅を置く', '線路の上に駅を置きます。'],
+  ['列車の走らせ方を決める', '名前・色・本数・停車駅を決めて、運行する路線をつくります。'],
+  ['時間を進める', '時間は止める・1倍・2倍・5倍で進みます。'],
+  ['街が育つ', '通いやすくなった駅のまわりに道路が伸び、建物が増えます。'],
+];
+---
+<SiteLayout title="EITA GO | 郷 瑛太" description={`EITA GO（郷 瑛太）の個人サイト。制作中のゲーム「${GAME_NAME}」の紹介と、開発の記録を掲載しています。`}>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="hero-title">
+      <p class="hero-genre">制作中のゲーム／都市開発ゲーム</p>
+      <h1 id="hero-title"><span class="vh">{GAME_NAME}</span><GameLogo compact animated={false} /></h1>
+    </div>
+    <figure class="hero-shot">
+      <img
+        src={withBase('/images/portfolio/odori.webp')}
+        srcset={`${withBase('/images/portfolio/odori-800.webp')} 800w, ${withBase('/images/portfolio/odori.webp')} 1600w`}
+        sizes="(max-width: 759px) 100vw, 1200px"
+        alt="開発中のゲーム画面。札幌の大通公園とすすきのを南から見下ろしたところ。手前に観覧車のある建物、奥にテレビ塔と札幌駅の高層ビルが見える。"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+      />
+      <figcaption>開発中の画面。札幌の大通・すすきのを南から見たところ</figcaption>
+    </figure>
+    <div class="hero-copy">
+      <p class="hero-lead">実在の北海道に線路を引き、駅のまわりに街が育っていく都市開発ゲームを、個人で開発しています。</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={withBase(GAME_PATH)}>ゲームを詳しく見る</a>
+        <a class="btn btn--line" href={withBase('/about')}>作っている人</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="now-title">
+    <div class="notice">
+      <h2 id="now-title">いまの状況</h2>
+      <ul>
+        <li>2027年2月の Steam Next Fest への参加を目指して開発しています。</li>
+        <li>体験版は Steam で公開する予定です。</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="flow-title">
+    <div class="sec-head"><h2 id="flow-title">遊びの流れ</h2><a href={withBase(`${GAME_PATH}#flow`)}>くわしく見る</a></div>
+    <ol class="route route--across" style="--stops:5">
+      {steps.map(([title, text]) => <li><h3>{title}</h3><p>{text}</p></li>)}
+    </ol>
+    <div class="home-station">
+      <div class="pair">
+        <figure class="shot">
+          <img
+            src={withBase('/images/portfolio/kita5-april.webp')}
+            srcset={`${withBase('/images/portfolio/kita5-april-800.webp')} 800w, ${withBase('/images/portfolio/kita5-april.webp')} 1600w`}
+            sizes="(max-width: 759px) 100vw, 780px"
+            alt="開発中のゲーム画面。高架の線路に新しく置いた駅と、その手前に並ぶ低い住宅。日付は2027年4月2日。"
+            width="1600"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption><span class="when">駅を置いた翌日（4月2日）</span>札幌駅の東、北5条東5丁目に新しく置いた駅。手前は低い住宅です。</figcaption>
+        </figure>
+        <figure class="shot">
+          <img
+            src={withBase('/images/portfolio/kita5-june.webp')}
+            srcset={`${withBase('/images/portfolio/kita5-june-800.webp')} 800w, ${withBase('/images/portfolio/kita5-june.webp')} 1600w`}
+            sizes="(max-width: 759px) 100vw, 780px"
+            alt="開発中のゲーム画面。同じ駅の南側に、ガラス張りの高層ビルが4棟建っている。日付は2027年6月19日。"
+            width="1600"
+            height="900"
+            loading="lazy"
+            decoding="async"
+          />
+          <figcaption><span class="when">時間を進めた6月19日</span>駅の南側の建物が、ガラスの高層に建て替わりました。</figcaption>
+        </figure>
+      </div>
+      <p class="note">2枚は同じ駅のまわりを撮ったものですが、カメラの位置は少し違います。画面の表示は開発中のものです。</p>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="profile-title">
+    <div class="profile-strip">
+      <div>
+        <h2 class="profile-name" id="profile-title"><span class="en">EITA GO</span><span class="jp">郷 瑛太</span></h2>
+        <p>立命館大学 映像学部 映像学科。ゲームデザインとCGを学びながら、個人でゲームを開発しています。</p>
+      </div>
+      <div class="btn-row"><a class="btn btn--line" href={withBase('/about')}>自己紹介を見る</a></div>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="updates-title">
+    <div class="sec-head"><h2 id="updates-title">更新情報</h2><a href={withBase('/articles')}>記事一覧</a></div>
+    <ul class="updates">
+      {articles.map((article) => (
+        <li><a href={withBase(`/articles/${article.id}`)}><time datetime={article.data.date.toISOString()}>{formatDate(article.data.date)}</time><h3>{article.data.title}</h3><span class="cat">{categoryLabel(article.data.category)}</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="contact-title">
+    <div class="sec-head"><h2 id="contact-title">お問い合わせ</h2></div>
+    <a class="mail" href={`mailto:${CONTACT_MAIL}`}>{CONTACT_MAIL}</a>
+  </section>
+</SiteLayout>

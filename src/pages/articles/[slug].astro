@@ -1,0 +1,32 @@
+---
+import { getCollection, render } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import { GAME_PATH, categoryLabel, formatDate, withBase } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const articles = await getCollection('articles', ({ data }) => !data.draft);
+  return articles.map((article) => ({ params: { slug: article.id }, props: { article } }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+const categoryUrl = withBase(article.data.category === 'AI' ? '/articles#tools' : '/articles#game');
+---
+<SiteLayout title={article.data.title} description={article.data.description} ogType="article">
+  <div class="page-head wrap">
+    <article class="article" aria-labelledby="article-title">
+      <header>
+        <nav class="crumb" aria-label="現在地"><a href={withBase('/articles')}>ブログ</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg><a href={categoryUrl}>{categoryLabel(article.data.category)}</a></nav>
+        <h1 id="article-title">{article.data.title}</h1>
+        <p class="article-meta"><time datetime={article.data.date.toISOString()}>{formatDate(article.data.date)}</time><span>EITA GO</span></p>
+        <ul class="hashtags" aria-label="タグ">{article.data.tags.map((tag: string) => <li>#{tag}</li>)}</ul>
+        <p class="article-lead">{article.data.description}</p>
+      </header>
+      <div class="prose"><Content /></div>
+      <div class="article-foot btn-row">
+        <a class="btn btn--line" href={categoryUrl}>記事一覧に戻る</a>
+        <a class="btn btn--primary" href={withBase(GAME_PATH)}>制作中のゲームを見る</a>
+      </div>
+    </article>
+  </div>
+</SiteLayout>

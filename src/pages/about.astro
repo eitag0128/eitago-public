@@ -1,0 +1,84 @@
+---
+import GameLogo from '../components/GameLogo.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { GAME_NAME, GAME_PATH, withBase } from '../lib/site';
+---
+<SiteLayout title="自己紹介" description="EITA GO（郷 瑛太）のプロフィール。立命館大学映像学部映像学科でゲームデザインとCGを学びながら、個人でゲームを開発しています。">
+  <section class="page-head wrap" aria-labelledby="about-title">
+    <div class="about-head plate">
+      <p class="small muted">自己紹介</p>
+      <h1 class="profile-name" id="about-title"><span class="en">EITA GO</span><span class="jp">郷 瑛太</span></h1>
+      <ul class="chips" aria-label="所属"><li class="chip">立命館大学 映像学部 映像学科</li></ul>
+      <div class="prose-short">
+        <p>2025年4月、立命館大学 映像学部 映像学科に入学。ゲームデザインとCGを学んでいます。</p>
+        <p>AIの活用を独学で学び、現在は北海道を舞台にした都市開発ゲーム「{GAME_NAME}」を個人で開発しています。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="game-title">
+    <div class="sec-head"><h2 id="game-title">制作中のゲーム</h2></div>
+    <a class="game-card" href={withBase(GAME_PATH)}>
+      <img
+        class="game-card-image"
+        src={withBase('/images/portfolio/hiragishi.webp')}
+        srcset={`${withBase('/images/portfolio/hiragishi-800.webp')} 800w, ${withBase('/images/portfolio/hiragishi.webp')} 1600w`}
+        sizes="(max-width: 759px) 100vw, 780px"
+        width="1600"
+        height="900"
+        loading="lazy"
+        alt=""
+      />
+      <span class="vh">{GAME_NAME}</span>
+      <GameLogo compact animated={false} />
+      <p>実在の北海道に線路を引き、通勤のつながりで駅のまわりの街が育っていく都市開発ゲーム。個人で開発しています。</p>
+      <span class="go">ゲームを詳しく見る</span>
+    </a>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="reason-title">
+    <div class="sec-head"><h2 id="reason-title">このゲームを作っている理由</h2></div>
+    <div class="prose-short">
+      <p>北海道出身で、北海道の地理をよく知っていることから、舞台に北海道を選びました。</p>
+      <p>このゲームの計画は一年以上前からありましたが、どう作ればよいか分からずにいました。どこまで作れるのかを確かめるところから、開発を始めました。</p>
+    </div>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="skill-title">
+    <div class="sec-head"><h2 id="skill-title">制作で必要だと感じた力</h2></div>
+    <ul class="list-plain">
+      <li><h3>ゲームデザイン</h3><p>新しい面白さを考える力。</p></li>
+      <li><h3>Unity の基礎</h3><p>仕組みを理解して、不具合を直す力。</p></li>
+      <li><h3>現象の言語化</h3><p>見た目の問題を、正確に伝える力。</p></li>
+    </ul>
+    <p class="small muted" style="margin-top:12px">大学で何を学ぶかを考える目安にもしています。</p>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="awards-title">
+    <div class="sec-head"><h2 id="awards-title">受賞・大会実績</h2></div>
+    <ul class="list-plain">
+      <li><span class="kind">作文</span><h3>課題図書部門 最優秀賞</h3><p>2025年度 第26回三浦綾子作文賞</p></li>
+      <li><span class="kind">プログラミング</span><h3>全国大会 2大会連続出場</h3><p>第16回・第17回 Space Robot Contest。第17回予選では満点を獲得。</p></li>
+    </ul>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="history-title">
+    <div class="sec-head"><h2 id="history-title">経歴</h2></div>
+    <ol class="tl">
+      <li><span class="tl-date">2019年4月</span><b>立命館慶祥中学校 入学</b><p>プログラミングに取り組み、Space Robot Contestの全国大会に2大会連続出場。</p></li>
+      <li><span class="tl-date">2022年4月</span><b>立命館慶祥高等学校 入学</b><p>創作活動に取り組む。</p></li>
+      <li><span class="tl-date">2025年4月</span><b>立命館大学 映像学部 映像学科 入学</b><p>ゲームデザインとCGを学びながら、個人でゲームを開発。</p></li>
+    </ol>
+  </section>
+
+  <section class="sec wrap" aria-labelledby="hobby-title">
+    <div class="sec-head"><h2 id="hobby-title">趣味</h2></div>
+    <ul class="list-plain">
+      <li><h3>一人旅</h3><p>国内外のさまざまな街を一人で訪問。事前に情報を集めすぎず、実際に歩いて街を見て回ることを好む。</p></li>
+    </ul>
+    <div class="btn-row" style="margin-top:20px">
+      <a class="btn btn--primary" href={withBase(GAME_PATH)}>制作中のゲーム</a>
+      <a class="btn btn--line" href={withBase('/contact')}>お問い合わせ</a>
+    </div>
+  </section>
+</SiteLayout>
