@@ -8,30 +8,41 @@ const articles = await getCollection('articles', ({ data }) => !data.draft);
 const gameArticles = articles
   .filter((article) => article.data.category !== 'AI')
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-// 現行 eitago.jp (Sites v31) と同じ表示順（サムネイル付き記事を上、または公開順）
 const toolArticles = articles
   .filter((article) => article.data.category === 'AI')
   .sort((a, b) => Number(Boolean(b.data.thumb)) - Number(Boolean(a.data.thumb)) || b.data.date.valueOf() - a.data.date.valueOf());
 ---
 <SiteLayout title="ブログ" description="ゲームの開発記録と、制作で試したこと。">
   <section class="page-head wrap" aria-labelledby="blog-title">
+    <span class="kicker">JOURNAL / ブログ</span>
     <h1 id="blog-title">ブログ</h1>
     <p class="lead">ゲームの開発記録と、制作で試したこと。</p>
   </section>
 
-  <section class="sec wrap" aria-label="記事一覧" style="padding-top:36px">
+  <section class="sec sec--tight wrap" aria-label="記事一覧">
     <div class="blog-cols">
-      <section class="blog-sec" id="tools" aria-labelledby="tools-title">
-        <h2 id="tools-title">道具・環境</h2>
-        <p>制作に使っている道具と開発環境</p>
+      <section class="blog-sec" id="tools" aria-labelledby="tools-title" data-reveal>
+        <div class="sec-head">
+          <div class="sec-head-title">
+            <span class="kicker">TOOLS &amp; WORKFLOW</span>
+            <h2 id="tools-title">道具・環境</h2>
+            <p class="small muted">制作に使っている道具と開発環境</p>
+          </div>
+        </div>
         <div class="post-list">
           {toolArticles.map((article) => <ArticleCard article={article} />)}
           {toolArticles.length === 0 && <div class="empty"><p>公開中の記事はまだありません。</p></div>}
         </div>
       </section>
-      <section class="blog-sec" id="game" aria-labelledby="game-cat-title">
-        <h2 id="game-cat-title">開発記録</h2>
-        <p>ゲームの企画・実装・進み具合</p>
+
+      <section class="blog-sec" id="game" aria-labelledby="game-cat-title" data-reveal>
+        <div class="sec-head">
+          <div class="sec-head-title">
+            <span class="kicker">DEVLOG</span>
+            <h2 id="game-cat-title">開発記録</h2>
+            <p class="small muted">ゲームの企画・実装・進み具合</p>
+          </div>
+        </div>
         <div class="post-list">
           {gameArticles.map((article) => <ArticleCard article={article} />)}
           {gameArticles.length === 0 && <div class="empty"><p>公開中の記事はまだありません。ゲームの内容は<a href={withBase(GAME_PATH)}>ゲーム紹介</a>で読めます。</p></div>}

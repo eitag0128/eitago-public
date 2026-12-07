@@ -5,18 +5,23 @@ const { thumb, thumb800, thumbWidth = 1280, thumbHeight = 960 } = article.data;
 ---
 <a class="post" href={withBase(`/articles/${article.id}`)}>
   {thumb && (
-    <img
-      class="post-thumb"
-      src={withBase(thumb)}
-      srcset={thumb800 ? `${withBase(thumb800)} 800w, ${withBase(thumb)} ${thumbWidth}w` : undefined}
-      sizes={thumb800 ? '(max-width: 759px) 100vw, 780px' : undefined}
-      width={thumbWidth}
-      height={thumbHeight}
-      alt=""
-      loading="lazy"
-    />
+    <div class="post-thumb-wrap">
+      <img
+        class="post-thumb"
+        src={withBase(thumb)}
+        srcset={thumb800 ? `${withBase(thumb800)} 800w, ${withBase(thumb)} ${thumbWidth}w` : undefined}
+        sizes={thumb800 ? '(max-width: 759px) 100vw, 780px' : undefined}
+        width={thumbWidth}
+        height={thumbHeight}
+        alt=""
+        loading="lazy"
+      />
+    </div>
   )}
-  <span class="post-meta"><span>{categoryLabel(article.data.category)}</span><time datetime={article.data.date.toISOString()}>{formatDate(article.data.date)}</time></span>
+  <span class="post-meta">
+    <span>{categoryLabel(article.data.category)}</span>
+    <time datetime={article.data.date.toISOString()}>{formatDate(article.data.date)}</time>
+  </span>
   <h3>{article.data.title}</h3>
   <p>{article.data.description}</p>
 </a>

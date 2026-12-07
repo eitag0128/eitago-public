@@ -50,5 +50,4 @@ git push origin main
 ## カスタムドメイン（eitago.jp）への切替メモ
 
 - 仮 URL 期間（例：`https://eitag0128.github.io/eitago-public/`）は GitHub Actions が自動で `SITE_BASE` を付与します。
-- GitHub リポジトリの **Settings → Pages → Custom domain** に `eitago.jp` を設定（または `public/CNAME` に `eitago.jp` を 1 行記載）し、お名前.com の DNS を切り替えると、自動的にルート配信（`SITE_BASE=/`）になります。
-- 現行 `eitago.jp`（Sites v31）に合わせて `src/layouts/SiteLayout.astro` の既定値に `noindex = true`（`<meta name="robots" content="noindex,nofollow">`）を残しています。検索エンジンへ掲載したい場合は `noindex = false` に変更してください。
+- GitHub リポジトリの **Settings → Pages → Custom domain** に `eitago.jp` を設定し、お名前.com の DNS を切り替えると、自動的にルート配信（`SITE_BASE=/`）になります。

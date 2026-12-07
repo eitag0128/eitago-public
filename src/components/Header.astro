@@ -4,7 +4,14 @@ const current = Astro.url.pathname;
 ---
 <header class="hdr">
   <div class="wrap hdr-in">
-    <a class="brand" href={withBase('/')}><span class="brand-en">EITA GO</span><span class="brand-jp">郷 瑛太</span></a>
+    <a class="brand" href={withBase('/')}>
+      <span class="brand-text">
+        <span class="brand-mark" aria-hidden="true">郷</span>
+        <span class="brand-en">EITA GO</span>
+        <span class="brand-sep" aria-hidden="true"></span>
+        <span class="brand-jp">郷 瑛太</span>
+      </span>
+    </a>
     <nav class="nav" aria-label="メインメニュー">
       <ul>
         {navItems.map(({ label, href }) => {

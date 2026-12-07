@@ -8,16 +8,12 @@ interface Props {
   title?: string;
   description?: string;
   ogType?: 'website' | 'article';
-  noindex?: boolean;
 }
 
 const {
   title = SITE_TITLE,
   description = SITE_DESCRIPTION,
   ogType = 'website',
-  // 現行 eitago.jp (Sites v31) の <meta name="robots" content="noindex,nofollow"> を忠実に再現。
-  // 検索エンジン掲載を有効にしたい場合は false に変更してください。
-  noindex = true,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE_URL).toString();
@@ -34,7 +30,7 @@ const mapCssVar =
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#faf9f6" />
+    <meta name="theme-color" content="#0e1c30" />
     <meta name="description" content={description} />
     <title>{fullTitle}</title>
     <link rel="canonical" href={canonical} />
@@ -52,7 +48,6 @@ const mapCssVar =
     <meta name="twitter:title" content={fullTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    {noindex && <meta name="robots" content="noindex,nofollow" />}
     {mapCssVar && <style set:html={mapCssVar} />}
     <script is:inline src={withBase('/assets/site.js')} defer></script>
     <slot name="head" />

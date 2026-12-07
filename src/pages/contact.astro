@@ -5,27 +5,35 @@ const UNIVERSITY_MAIL = 'im0279si@ed.ritsumei.ac.jp';
 ---
 <SiteLayout title="お問い合わせ" description="EITA GOへの連絡先。">
   <section class="page-head wrap" aria-labelledby="contact-title">
+    <span class="kicker">CONTACT / お問い合わせ</span>
     <h1 id="contact-title">お問い合わせ</h1>
     <p class="lead">ご連絡は、以下のメールアドレスへお願いします。</p>
   </section>
 
-  <section class="sec wrap" aria-labelledby="mail-title" style="padding-top:28px">
-    <div class="contact-card plate">
-      <h2 id="mail-title" class="small muted" style="font-weight:400">メール</h2>
-      <a class="mail" href={`mailto:${CONTACT_MAIL}`}>{CONTACT_MAIL}</a>
-      <div class="btn-row">
-        <a class="btn btn--primary" href={`mailto:${CONTACT_MAIL}`}>メールを書く</a>
-        <button class="btn btn--line js-only" type="button" data-copy={CONTACT_MAIL}>アドレスをコピー</button>
+  <section class="sec sec--tight wrap" aria-labelledby="mail-title">
+    <div class="contact-grid">
+      <div class="contact-card plate">
+        <h2 id="mail-title" class="kicker">PRIMARY MAIL</h2>
+        <p class="small muted">メール</p>
+        <a class="mail" href={`mailto:${CONTACT_MAIL}`}>{CONTACT_MAIL}</a>
+        <div class="btn-row">
+          <a class="btn btn--primary" href={`mailto:${CONTACT_MAIL}`}>メールを書く</a>
+          <button class="btn btn--line js-only" type="button" data-copy={CONTACT_MAIL}>アドレスをコピー</button>
+        </div>
         <span class="copy-msg" data-copy-msg="1" role="status" aria-live="polite"></span>
       </div>
-    </div>
-    <div class="contact-card plate" style="margin-top:20px">
-      <h2 id="university-mail-title" class="small muted" style="font-weight:400">立命館学内メールアドレス</h2>
-      <a class="mail" href={`mailto:${UNIVERSITY_MAIL}`}>{UNIVERSITY_MAIL}</a>
+      <div class="contact-card plate">
+        <h2 id="university-mail-title" class="kicker">UNIVERSITY</h2>
+        <p class="small muted">立命館学内メールアドレス</p>
+        <a class="mail" href={`mailto:${UNIVERSITY_MAIL}`}>{UNIVERSITY_MAIL}</a>
+        <div class="btn-row">
+          <a class="btn btn--line" href={`mailto:${UNIVERSITY_MAIL}`}>学内メールを書く</a>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="sec wrap" aria-label="ほかのページ">
+  <section class="sec sec--tight wrap" aria-label="ほかのページ" data-reveal>
     <div class="duo">
       <a class="post" href={withBase(GAME_PATH)}>
         <span class="post-meta">制作中のゲーム</span>

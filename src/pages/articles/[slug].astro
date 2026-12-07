@@ -18,7 +18,10 @@ const categoryUrl = withBase(article.data.category === 'AI' ? '/articles#tools' 
       <header>
         <nav class="crumb" aria-label="現在地"><a href={withBase('/articles')}>ブログ</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg><a href={categoryUrl}>{categoryLabel(article.data.category)}</a></nav>
         <h1 id="article-title">{article.data.title}</h1>
-        <p class="article-meta"><time datetime={article.data.date.toISOString()}>{formatDate(article.data.date)}</time><span>EITA GO</span></p>
+        <p class="article-meta">
+          <time datetime={article.data.date.toISOString()}>{formatDate(article.data.date)}</time>
+          <span>EITA GO</span>
+        </p>
         <ul class="hashtags" aria-label="タグ">{article.data.tags.map((tag: string) => <li>#{tag}</li>)}</ul>
         <p class="article-lead">{article.data.description}</p>
       </header>
