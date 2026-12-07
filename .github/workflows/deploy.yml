@@ -36,9 +36,11 @@ jobs:
 
       - name: Build static site
         env:
-          SITE_URL: ${{ steps.pages.outputs.origin }}
+          RAW_ORIGIN: ${{ steps.pages.outputs.origin }}
           SITE_BASE: ${{ steps.pages.outputs.base_path || '/' }}
-        run: npm run build
+        run: |
+          export SITE_URL="${RAW_ORIGIN/http:\/\//https://}"
+          npm run build
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
