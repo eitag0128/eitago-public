@@ -10,7 +10,7 @@ const gameArticles = articles
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const toolArticles = articles
   .filter((article) => article.data.category === 'AI')
-  .sort((a, b) => Number(Boolean(b.data.thumb)) - Number(Boolean(a.data.thumb)) || b.data.date.valueOf() - a.data.date.valueOf());
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 <SiteLayout title="ブログ" description="ゲームの開発記録と、制作で試したこと。">
   <section class="page-head wrap" aria-labelledby="blog-title">
