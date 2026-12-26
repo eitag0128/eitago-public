@@ -1,7 +1,6 @@
 ---
-import GameLogo from '../components/GameLogo.astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { GAME_NAME, GAME_PATH, withBase } from '../lib/site';
+import { withBase } from '../lib/site';
 ---
 <SiteLayout title="自己紹介" description="EITA GO（郷 瑛太）のプロフィール。立命館大学映像学部映像学科でゲームデザインとCGを学びながら、個人でゲームを開発しています。">
   <section class="page-head wrap" aria-labelledby="about-title">
@@ -11,43 +10,16 @@ import { GAME_NAME, GAME_PATH, withBase } from '../lib/site';
       <ul class="chips" aria-label="所属"><li class="chip">立命館大学 映像学部 映像学科</li></ul>
       <div class="prose-short">
         <p>2025年4月、立命館大学 映像学部 映像学科に入学。ゲームデザインとCGを学んでいます。</p>
-        <p>AIの活用を独学で学び、現在は北海道を舞台にした都市開発ゲーム「{GAME_NAME}」を個人で開発しています。</p>
+        <p>AIの活用を独学で学び、現在は北海道を舞台にした都市開発ゲームを個人で開発しています。</p>
       </div>
     </div>
-  </section>
-
-  <section class="sec sec--tight wrap" aria-labelledby="game-title" data-reveal>
-    <div class="sec-head">
-      <div class="sec-head-title">
-        <span class="kicker">01 / PROJECT</span>
-        <h2 id="game-title">制作中のゲーム</h2>
-      </div>
-    </div>
-    <a class="game-card" href={withBase(GAME_PATH)}>
-      <img
-        class="game-card-image"
-        src={withBase('/images/portfolio/hiragishi.webp')}
-        srcset={`${withBase('/images/portfolio/hiragishi-800.webp')} 800w, ${withBase('/images/portfolio/hiragishi.webp')} 1600w`}
-        sizes="(max-width: 759px) 100vw, 560px"
-        width="1600"
-        height="900"
-        loading="lazy"
-        alt=""
-      />
-      <div class="game-card-body">
-        <span class="vh">{GAME_NAME}</span>
-        <GameLogo compact animated={false} />
-        <p>実在の北海道に線路を引き、通勤のつながりで駅のまわりの街が育っていく都市開発ゲーム。個人で開発しています。</p>
-        <span class="go">ゲームを詳しく見る</span>
-      </div>
-    </a>
   </section>
 
   <section class="sec sec--tight wrap" aria-labelledby="reason-title" data-reveal>
     <div class="sec-head">
       <div class="sec-head-title">
-        <span class="kicker">02 / MOTIVATION</span>
-        <h2 id="reason-title">このゲームを作っている理由</h2>
+        <span class="kicker">01 / MOTIVATION</span>
+        <h2 id="reason-title">ゲームを作っている理由</h2>
       </div>
     </div>
     <div class="prose-short">
@@ -59,7 +31,7 @@ import { GAME_NAME, GAME_PATH, withBase } from '../lib/site';
   <section class="sec sec--tight wrap" aria-labelledby="skill-title" data-reveal>
     <div class="sec-head">
       <div class="sec-head-title">
-        <span class="kicker">03 / SKILLS</span>
+        <span class="kicker">02 / SKILLS</span>
         <h2 id="skill-title">制作で必要だと感じた力</h2>
       </div>
     </div>
@@ -74,7 +46,7 @@ import { GAME_NAME, GAME_PATH, withBase } from '../lib/site';
   <section class="sec sec--tight wrap" aria-labelledby="awards-title" data-reveal>
     <div class="sec-head">
       <div class="sec-head-title">
-        <span class="kicker">04 / AWARDS</span>
+        <span class="kicker">03 / AWARDS</span>
         <h2 id="awards-title">受賞・大会実績</h2>
       </div>
     </div>
@@ -87,7 +59,7 @@ import { GAME_NAME, GAME_PATH, withBase } from '../lib/site';
   <section class="sec sec--tight wrap" aria-labelledby="history-title" data-reveal>
     <div class="sec-head">
       <div class="sec-head-title">
-        <span class="kicker">05 / TIMELINE</span>
+        <span class="kicker">04 / TIMELINE</span>
         <h2 id="history-title">経歴</h2>
       </div>
     </div>
@@ -101,7 +73,7 @@ import { GAME_NAME, GAME_PATH, withBase } from '../lib/site';
   <section class="sec sec--tight wrap" aria-labelledby="hobby-title" data-reveal>
     <div class="sec-head">
       <div class="sec-head-title">
-        <span class="kicker">06 / HOBBY</span>
+        <span class="kicker">05 / HOBBY</span>
         <h2 id="hobby-title">趣味</h2>
       </div>
     </div>
@@ -109,7 +81,6 @@ import { GAME_NAME, GAME_PATH, withBase } from '../lib/site';
       <li><h3>一人旅</h3><p>国内外のさまざまな街を一人で訪問。事前に情報を集めすぎず、実際に歩いて街を見て回ることを好む。</p></li>
     </ul>
     <div class="btn-row" style="margin-top:24px">
-      <a class="btn btn--primary" href={withBase(GAME_PATH)}>制作中のゲーム</a>
       <a class="btn btn--line" href={withBase('/contact')}>お問い合わせ</a>
     </div>
   </section>

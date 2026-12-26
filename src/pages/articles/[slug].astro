@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
-import { GAME_PATH, categoryLabel, formatDate, withBase } from '../../lib/site';
+import { categoryLabel, formatDate, withBase } from '../../lib/site';
 
 export async function getStaticPaths() {
   const articles = await getCollection('articles', ({ data }) => !data.draft);
@@ -28,7 +28,6 @@ const categoryUrl = withBase(article.data.category === 'AI' ? '/articles#tools' 
       <div class="prose"><Content /></div>
       <div class="article-foot btn-row">
         <a class="btn btn--line" href={categoryUrl}>記事一覧に戻る</a>
-        <a class="btn btn--primary" href={withBase(GAME_PATH)}>制作中のゲームを見る</a>
       </div>
     </article>
   </div>

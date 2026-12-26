@@ -2,7 +2,6 @@
 import { getCollection } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
-import { GAME_PATH, withBase } from '../../lib/site';
 
 const articles = await getCollection('articles', ({ data }) => !data.draft);
 const gameArticles = articles
@@ -45,7 +44,7 @@ const toolArticles = articles
         </div>
         <div class="post-list">
           {gameArticles.map((article) => <ArticleCard article={article} />)}
-          {gameArticles.length === 0 && <div class="empty"><p>公開中の記事はまだありません。ゲームの内容は<a href={withBase(GAME_PATH)}>ゲーム紹介</a>で読めます。</p></div>}
+          {gameArticles.length === 0 && <div class="empty"><p>公開中の記事はまだありません。</p></div>}
         </div>
       </section>
     </div>

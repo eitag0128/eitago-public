@@ -1,6 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { GAME_PATH, withBase } from '../lib/site';
+import { withBase } from '../lib/site';
 ---
 <SiteLayout title="ページが見つかりません" description="お探しのページは見つかりませんでした。">
   <section class="page-head wrap">
@@ -10,7 +10,6 @@ import { GAME_PATH, withBase } from '../lib/site';
       <p class="lead">URLが変更されたか、ページが削除された可能性があります。</p>
       <div class="btn-row" style="margin-top:24px">
         <a class="btn btn--primary" href={withBase('/')}>ホームへ戻る</a>
-        <a class="btn btn--line" href={withBase(GAME_PATH)}>ゲームの紹介を見る</a>
       </div>
     </div>
   </section>

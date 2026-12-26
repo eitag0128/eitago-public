@@ -1,6 +1,6 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
-import { CONTACT_MAIL, GAME_NAME, GAME_PATH, withBase } from '../lib/site';
+import { CONTACT_MAIL, withBase } from '../lib/site';
 const UNIVERSITY_MAIL = 'im0279si@ed.ritsumei.ac.jp';
 ---
 <SiteLayout title="お問い合わせ" description="EITA GOへの連絡先。">
@@ -35,11 +35,6 @@ const UNIVERSITY_MAIL = 'im0279si@ed.ritsumei.ac.jp';
 
   <section class="sec sec--tight wrap" aria-label="ほかのページ" data-reveal>
     <div class="duo">
-      <a class="post" href={withBase(GAME_PATH)}>
-        <span class="post-meta">制作中のゲーム</span>
-        <h3>{GAME_NAME}</h3>
-        <p>実在の北海道に線路を引き、通勤のつながりで駅のまわりの街が育っていく都市開発ゲーム。個人で開発しています。</p>
-      </a>
       <a class="post" href={withBase('/about')}>
         <span class="post-meta">自己紹介</span>
         <h3>EITA GO（郷 瑛太）</h3>
