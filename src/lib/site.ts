@@ -3,9 +3,9 @@ export const SITE_BASE = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
 export const SITE_NAME = 'EITA GO';
 export const SITE_TITLE = 'EITA GO | 郷 瑛太';
 export const SITE_DESCRIPTION =
-  'EITA GO（郷 瑛太）の個人サイト。制作中のゲーム「RE:PLAN NIPPON HOKKAIDO」の紹介と、開発の記録を掲載しています。';
+  'EITA GO（郷 瑛太）の個人サイト。制作中のゲーム「RE:PLAN NIPPON - HOKKAIDO」の紹介と、開発の記録を掲載しています。';
 
-export const GAME_NAME = 'RE:PLAN NIPPON HOKKAIDO';
+export const GAME_NAME = 'RE:PLAN NIPPON - HOKKAIDO';
 export const GAME_PATH = '/game';
 export const CONTACT_MAIL = 'main@eitago.jp';
 

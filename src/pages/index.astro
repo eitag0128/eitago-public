@@ -9,10 +9,10 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft))
   .slice(0, 3);
 
 const steps = [
-  ['線路を引く', '地形に沿って線路を引きます。'],
-  ['駅を置く', '線路の上に駅を置きます。'],
+  ['線路を引く', '置いた駅を自動で結ぶ簡単線路や、自由な配線で地形に沿って線路を引きます。'],
+  ['駅を置く', '線路の上に駅を置きます。周囲の道路とつながる駅前も整います。'],
   ['列車の走らせ方を決める', '名前・色・本数・停車駅を決めて、運行する路線をつくります。'],
-  ['時間を進める', '時間は止める・1倍・2倍・5倍で進みます。'],
+  ['時間を進める', '時間は止める・早送りや、月・年単位の送り方で進みます。'],
   ['街が育つ', '通いやすくなった駅のまわりに道路が伸び、建物が増えます。'],
 ];
 ---
@@ -42,7 +42,7 @@ const steps = [
             src={withBase('/images/portfolio/odori-latest.webp')}
             srcset={`${withBase('/images/portfolio/odori-latest-800.webp')} 800w, ${withBase('/images/portfolio/odori-latest.webp')} 1600w`}
             sizes="(max-width: 960px) 100vw, 640px"
-            alt="開発中のゲーム画面。札幌市中央区の大通公園を西から東へ見下ろしたところ。中央に緑の大通公園とさっぽろテレビ塔、周囲に高層ビル群や建築中のクレーン、大通・西4丁目・狸小路などの駅表示が見える。"
+            alt="開発中のゲーム画面。札幌市中央区の大通公園を西から東へ見下ろしたところ。中央に緑の大通公園とさっぽろテレビ塔、周囲に都心のビル群と奥の豊平川が見える。"
             width="1600"
             height="900"
             fetchpriority="high"
@@ -63,8 +63,8 @@ const steps = [
         <h2 id="now-title">いまの状況</h2>
       </div>
       <ul>
-        <li>2027年2月の Steam Next Fest への参加を目指して開発しています。</li>
-        <li>体験版は Steam で公開する予定です。</li>
+        <li>2027年2月に札幌エリアの無料体験版を Steam で公開し、2027年4月2日の本編発売を目指して開発しています。</li>
+        <li>体験版のセーブデータは、本編へ引き継げる形で進めています。</li>
       </ul>
     </div>
   </section>
@@ -83,7 +83,7 @@ const steps = [
 
     <div class="home-station" data-reveal>
       <div class="home-station-head">
-        <span class="kicker" style="color:#8cc9f0">STATION GROWTH / 札幌・北5条東5丁目</span>
+        <span class="kicker" style="color:#8cc9f0">STATION GROWTH / 札幌市北区・屯田</span>
         <span class="home-station-title">駅を置いて時間を進めると、街の姿が変わる</span>
       </div>
       <div class="pair">
@@ -92,29 +92,29 @@ const steps = [
             src={withBase('/images/portfolio/kita5-april.webp')}
             srcset={`${withBase('/images/portfolio/kita5-april-800.webp')} 800w, ${withBase('/images/portfolio/kita5-april.webp')} 1600w`}
             sizes="(max-width: 759px) 100vw, 560px"
-            alt="開発中のゲーム画面。高架の線路に新しく置いた駅と、その手前に並ぶ低い住宅。日付は2027年4月2日。"
+            alt="開発中のゲーム画面。札幌市北区の屯田に新しく置いた高架駅と線路。周囲には広大な空き地や農地が広がっている。2027年4月。"
             width="1600"
             height="900"
             loading="lazy"
             decoding="async"
           />
-          <figcaption><span class="when">駅を置いた翌日（4月2日）</span><span class="when-block">札幌駅の東、北5条東5丁目に新しく置いた駅。手前は低い住宅です。</span></figcaption>
+          <figcaption><span class="when">駅を置いた直後（2027年4月）</span><span class="when-block">札幌市北区の屯田に新しく置いた高架駅。周囲には広大な空き地や農地が広がっています。</span></figcaption>
         </figure>
         <figure class="shot">
           <img
             src={withBase('/images/portfolio/kita5-june.webp')}
             srcset={`${withBase('/images/portfolio/kita5-june-800.webp')} 800w, ${withBase('/images/portfolio/kita5-june.webp')} 1600w`}
             sizes="(max-width: 759px) 100vw, 560px"
-            alt="開発中のゲーム画面。同じ駅の南側に、ガラス張りの高層ビルが4棟建っている。日付は2027年6月19日。"
+            alt="開発中のゲーム画面。同じ屯田の駅まわりで7年1か月進めた2034年5月。空き地や農地へ新しい道路が43本伸び、中高層マンションや住宅など1,726棟の建物が建ち並んでいる。"
             width="1600"
             height="900"
             loading="lazy"
             decoding="async"
           />
-          <figcaption><span class="when">時間を進めた6月19日</span><span class="when-block">駅の南側の建物が、ガラスの高層に建て替わりました。</span></figcaption>
+          <figcaption><span class="when">7年1か月後（2034年5月）</span><span class="when-block">空き地や農地へ新しい道路が43本伸び、建物が1,726棟建ち並びました。</span></figcaption>
         </figure>
       </div>
-      <p class="note">2枚は同じ駅のまわりを撮ったものですが、カメラの位置は少し違います。画面の表示は開発中のものです。</p>
+      <p class="note">2枚は同じ駅のまわりを同じ位置から撮ったものです。画面の表示は開発中のものです。</p>
     </div>
   </section>
 
